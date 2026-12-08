@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm ci --ignore-scripts
       # fails if line coverage of the server code drops below 90 %
       - run: npm run coverage
 
@@ -29,5 +29,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r tests/e2e/requirements.txt
+      - run: pip install --only-binary :all: -r tests/e2e/requirements.txt
       - run: python -m pytest tests/e2e -v
