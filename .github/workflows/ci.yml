@@ -1,0 +1,33 @@
+# Continuous Integration: runs on every push and every pull request into main.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  unit-tests:
+    name: Unit tests + coverage (Node)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      # fails if line coverage of the server code drops below 90 %
+      - run: npm run coverage
+
+  e2e-tests:
+    name: Selenium tests on the live site (Chrome)
+    runs-on: ubuntu-latest
+    needs: unit-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tests/e2e/requirements.txt
+      - run: python -m pytest tests/e2e -v
