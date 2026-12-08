@@ -1,0 +1,8 @@
+# Netlify settings: the website files are published as they are (no build step),
+# and netlify/functions/api.mjs runs on the server for /api/*.
+[build]
+  publish = "site"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
