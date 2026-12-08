@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CT Results · RUET CSE</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-page" id="auth-area">
+    <main class="auth-card">
+      <div class="brand brand-large"><span class="brand-mark">CT</span>CT Result Portal</div>
+      <p class="subtitle">Department of CSE, RUET</p>
+
+      <!-- Step 1: who are you? -->
+      <div id="role-view" class="role-buttons">
+        <p class="role-question">Log in as</p>
+        <button class="btn btn-primary btn-block" id="choose-student" type="button">Student</button>
+        <button class="btn btn-light btn-block" id="choose-teacher" type="button">Teacher</button>
+      </div>
+
+      <!-- Student login -->
+      <form id="student-login" class="form" novalidate hidden>
+        <button class="link-button back-button" type="button">← Back</button>
+        <label>Roll
+          <input id="roll" inputmode="numeric" maxlength="7" placeholder="e.g. 2203001" autocomplete="off">
+        </label>
+        <label>Registration number
+          <input id="reg" type="password" inputmode="numeric" autocomplete="off" placeholder="Your registration number">
+        </label>
+        <button class="btn btn-primary btn-block" id="student-login-btn" type="submit">Log in as student</button>
+      </form>
+
+      <!-- Teacher login -->
+      <form id="teacher-login" class="form" novalidate hidden>
+        <button class="link-button back-button" type="button">← Back</button>
+        <label>Name
+          <input id="teacher-name" autocomplete="off" placeholder="e.g. Farjana Parvin">
+        </label>
+        <label>Teacher ID
+          <input id="teacher-id" type="password" inputmode="numeric" autocomplete="off" placeholder="Your teacher ID">
+        </label>
+        <button class="btn btn-primary btn-block" id="teacher-login-btn" type="submit">Log in as teacher</button>
+      </form>
+
+      <div id="login-message" class="message" hidden></div>
+    </main>
+    <p class="footnote">Academic project, not an official RUET system.</p>
+  </div>
+
+  <!-- After login (students view, teachers upload) -->
+  <div id="portal-view" hidden>
+    <header class="app-header">
+      <div class="brand"><span class="brand-mark">CT</span>RUET CSE · CT Results</div>
+      <div class="header-user">
+        <span id="user-label"></span>
+        <span class="role-badge" id="role-badge"></span>
+        <button class="btn btn-light" id="logout-btn" type="button">Log out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <p class="lead" id="portal-lead"></p>
+      <section class="card steps">
+        <div class="step">
+          <span class="step-number">1</span>
+          <label>Series <select id="series-select"></select></label>
+        </div>
+        <div class="step">
+          <span class="step-number">2</span>
+          <label>Course <select id="course-select" disabled></select></label>
+        </div>
+      </section>
+
+      <div id="page-message" class="message" hidden></div>
+
+      <section class="card">
+        <h2><span class="step-number">3</span> Class tests</h2>
+        <p id="ct-hint" class="hint">Choose a series and a course first.</p>
+        <div id="ct-list" class="ct-grid"></div>
+      </section>
+
+      <section class="card" id="viewer" hidden>
+        <div class="viewer-head">
+          <h2 id="viewer-title"></h2>
+          <div class="viewer-actions">
+            <a class="btn btn-light" id="newtab-link" target="_blank" rel="noopener">Open in new tab</a>
+            <button class="btn btn-light" id="close-viewer" type="button">Close</button>
+          </div>
+        </div>
+        <iframe id="pdf-frame" class="pdf-frame" title="CT result PDF"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
