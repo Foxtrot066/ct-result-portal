@@ -18,3 +18,10 @@ const SERIES = {
 };
 
 const ctLabel = (ct) => (Number(ct) === 5 ? "Extra CT" : `CT ${ct}`);
+
+
+// check teachers in the browser (no server call needed)
+const TEACHERS = [
+  { id: 99001, name: "Example Teacher One" },
+  { id: 99002, name: "Example Teacher Two" },
+];
