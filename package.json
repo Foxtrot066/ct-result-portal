@@ -1,0 +1,13 @@
+{
+  "name": "ct-result-portal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"netlify/**\" --test-coverage-lines=90 \"tests/unit/*.test.mjs\"",
+    "e2e": "python -m pytest tests/e2e -v"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.9"
+  }
+}
